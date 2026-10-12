@@ -1,0 +1,39 @@
+# Datasets, patient data and model weights must never be committed (CLAUDE.md rule 1)
+data/
+weights/
+runs/
+*.dcm
+*.nii
+*.nii.gz
+*.mhd
+*.raw
+*.avi
+*.mp4
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Personal Claude Code files
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Packaging output (the PyInstaller .spec file is committed)
+build/
+dist/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.env

@@ -1,0 +1,13 @@
+# GPU server environment for training and export. Not installed on the reference laptop.
+torch
+torchvision
+transformers        # SegFormer-B0
+onnx
+onnxruntime         # includes the static INT8 quantisation tools
+SimpleITK           # CAMUS .nii / .mhd volumes
+opencv-python-headless
+pandas              # EchoNet-Dynamic FileList.csv and VolumeTracings.csv
+numpy
+scipy
+pyyaml
+tqdm
