@@ -27,8 +27,11 @@ python -m cardiosight
 | --- | --- |
 | `cardiosight/` | The application: analysis core packages, `app/`, `ui/`, `models.py`, `pipeline.py` |
 | `training/` | Model training and export, run on the GPU server |
+| `eval/` | Command-line evaluation and benchmarks on the reference machine |
+| `packaging/` | PyInstaller build for the desktop installer |
 | `tests/` | Unit tests with synthetic data |
 | `docs/` | Project brief, architecture, decisions, data rules, progress |
+| `.github/` | CI: ruff and pytest on every pull request |
 | `.claude/`, `CLAUDE.md` | Claude Code configuration, see `docs/CLAUDE_CODE_SETUP.md` |
 
 ## Data

@@ -17,6 +17,8 @@ or the team; Claude Code asks instead of assuming when a task depends on one.
 | D-08 | MobileSAM is out of the core model comparison; possible stretch goal as a correction assistant | Revised proposal |
 | D-09 | `opencv-python-headless` instead of `opencv-python`, to avoid Qt plugin clashes with PySide6 | Repository setup |
 | D-10 | Audit log stored as JSON Lines, one file per study (proposed, confirm with the team) | Design diagrams v0.1 |
+| D-11 | Repository layout: flat `cardiosight/` package plus `training/`, `eval/`, `packaging/`, `tests/`, `docs/`; replaces the initial `src/` skeleton (bd20abe) | Repository setup |
+| D-12 | GitHub Actions CI runs `ruff check`, `ruff format --check` and `pytest` on Python 3.11 for every pull request | Repository setup |
 
 ## Open
 

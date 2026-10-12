@@ -13,6 +13,13 @@ runs/
 *.pth
 *.ckpt
 *.onnx
+*.safetensors
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.mat
+*.mov
 
 # Personal Claude Code files
 CLAUDE.local.md

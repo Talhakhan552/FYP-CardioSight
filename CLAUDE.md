@@ -54,9 +54,9 @@ Ask before changing a package you were not asked to work on; mention which owner
 
 | Package or folder | Owner |
 | --- | --- |
-| `cardiosight/io/`, `cardiosight/report/`, `cardiosight/app/`, `cardiosight/ui/`, packaging | Muhammad Umair Ashraf |
+| `cardiosight/io/`, `cardiosight/report/`, `cardiosight/app/`, `cardiosight/ui/`, `packaging/` | Muhammad Umair Ashraf |
 | `cardiosight/preprocess/`, `cardiosight/seg/`, `training/` | Arslan Kamran |
-| `cardiosight/cardiac/`, `cardiosight/qc/`, evaluation and statistics | Talha Khan |
+| `cardiosight/cardiac/`, `cardiosight/qc/`, `eval/` | Talha Khan |
 | `cardiosight/geometry/`, the 3D view widget in `ui/` | Abdul Hadi Arshad |
 | `cardiosight/models.py`, `cardiosight/pipeline.py` | Whole team |
 
