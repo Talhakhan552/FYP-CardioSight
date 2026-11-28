@@ -27,10 +27,10 @@ or the team; Claude Code asks instead of assuming when a task depends on one.
 | --- | --- | --- |
 | O-01 | Network input size 256 x 256 for all three candidate models? | Advisor and Arslan |
 | O-02 | Windows 10 and 11 (64-bit) as the only installer target? | Advisor |
-| O-03 | Biplane long-axis rule. Evidence: the official CAMUS EF notebook uses the longest of the four (A4C/A2C x ED/ES) lengths / 20 as the disc step, after isotropic resampling. Close once `eval/measurement_gt.py` reproduces the `Info_*.cfg` EF | Talha, checked against CAMUS |
+| O-03 | Biplane long-axis rule. Evidence: the official CAMUS EF notebook uses the longest of the four (A4C/A2C x ED/ES) lengths / 20 as the disc step, after isotropic resampling. Proposed: the app uses the longer of the two lengths per phase (fits the `simpson_biplane_ml` signature); `eval/measurement_gt.py` passes the longest of all four as both lengths to reproduce CAMUS. Close once it reproduces the `Info_*.cfg` EF | Talha, checked against CAMUS |
 | O-04 | Acceptance targets: GT-mask LVEF <= 2 points, INT8 change <= 1 point, 200 ms recompute, 30 s analysis | Advisor |
 | O-05 | Decoder plugins for compressed DICOM transfer syntaxes; check each plugin's licence before bundling | Umair |
-| O-06 | Shape model. Unberath (2015) is downloadable and has a 10-phase LV cavity, but states no licence: email the authors. Prototype meanwhile with the Bai et al. LV model (no licence, never committed); fallback to ship: PCA over the CC BY Rodero et al. meshes | Abdul Hadi |
+| O-06 | Shape model. Unberath (2015) is downloadable and has a 10-phase LV cavity, but states no licence: email the authors. Only the mean LV cavity surface is needed (radius-field fit), but it ships in the installer. Prototype with the Unberath mean shape locally, never committed; fallback to ship: the mean LV cavity of the CC BY Rodero et al. meshes | Abdul Hadi |
 | O-07 | Licence for this repository's code, compatible with the dataset terms for any released weights | Team and advisor |
 | O-08 | ONNX opset version and quantisation format (static INT8, QDQ) | Arslan |
 | O-09 | Reference machine specification (CPU, cores, RAM, integrated GPU, OS) | Team |

@@ -13,7 +13,7 @@ the method.
 | GT-mask LVEF within 2 points of CAMUS (O-04) | Likely | The official CAMUS EF notebook shows exactly how the reference was computed (O-03) |
 | End-to-end LVEF within inter-observer variability | Likely | Inter-observer EF MAE is 8.5 to 13.4 points; the paper's U-Net reached 5.3 |
 | Full analysis within 30 s | Likely | UNeXt runs 25 ms per 256 x 256 frame on a server CPU; about 200 frames is 2 to 10 s (estimate) |
-| Recompute within 200 ms | Likely | An edit reruns Simpson and the shape fit only, not the network |
+| Recompute within 200 ms | Likely | An edit reruns Simpson and the closed-form radius-field fit only, not the network |
 | INT8 changes LVEF by at most 1 point | Plausible for U-Net and UNeXt; risky for SegFormer-B0 | No published LVEF figure exists; the project must measure it |
 
 ## Findings that changed the plan
@@ -29,12 +29,16 @@ the method.
    0.3 x 0.15 mm (anisotropic); read it from each NIfTI header, do not hard-code it.
 4. **Shape model (O-06).** Unberath et al. (ISBI 2015) is still downloadable (78 MB), has an
    LV blood-pool surface separate from the myocardium, 10 phases, about 16 modes for 90%
-   variance, built from only 20 CT scans. No licence is stated. Fitting to two planes is
-   iterative (re-intersect, then a closed-form least-squares step), not a single solve.
+   variance, built from only 20 CT scans. No licence is stated. The app needs only its mean LV
+   cavity surface: `geometry.fit_surface` uses the closed-form radius-field fit at each disc
+   height (`.claude/rules/analysis-core.md`), not shape-model modes. The licence still matters
+   because that mean surface ships inside the installer.
 5. **GPU and EchoNet (O-11).** All six runs need roughly 15 to 30 T4 GPU hours (estimate),
    which fits Kaggle's free 30 h/week. But the EchoNet-Dynamic agreement forbids redistribution;
    uploading it to a cloud service may breach it. Use the university server, or ask Stanford
-   AIMI in writing. Every member registers individually.
+   AIMI in writing. Every member registers individually. CAMUS (CC BY-NC-SA) does not carry
+   this restriction, so the CAMUS-only runs can go to Kaggle or Colab, or a compact U-Net can
+   train on an Apple-silicon laptop (PyTorch MPS), if the server is late.
 6. **HMC-QU (O-12).** Kaggle has only the 109 A4C wall masks (`.mat`, 224 x 224, CC BY-NC-SA
    3.0 IGO). The videos are a separate request. No pixel spacing and no EF labels, so it tests
    segmentation and ED/ES detection only, as the brief already says.

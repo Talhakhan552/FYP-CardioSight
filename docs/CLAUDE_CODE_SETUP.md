@@ -42,8 +42,12 @@
 - Describe the task in plain language, or run `/implement-step cardiac.simpson.disc_diameters`.
 - For changes across several packages or to `models.py`, switch to plan mode first
   (Shift+Tab) and review the plan before Claude edits anything.
-- Run `/verify` before committing. Claude may commit locally; you push and open a pull request,
-  and the package owner reviews it.
+- Run `/verify` before committing. Claude may commit locally; you push and open a pull request
+  with `Closes #<issue>` in its description.
+- Merging: CI must be green and one teammate other than the author must approve.
+  `.github/CODEOWNERS` requests the package owner and a review partner automatically
+  (Arslan with Talha, Umair with Abdul Hadi). After approval the author squash-merges and
+  deletes the branch. Nobody pushes directly to `main`.
 - Run `/progress-log` before each meeting with Dr. Minhas.
 - Personal notes for Claude go in `CLAUDE.local.md`, which is gitignored.
 

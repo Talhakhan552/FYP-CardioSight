@@ -8,22 +8,27 @@ Goal: close Milestone 3 (thin end-to-end spike) by 31 December 2026. "Done" mean
 `main` through a pull request with green CI and one teammate's review. Work on a laptop that is
 not pushed does not count. A missed deadline is logged below with its reason.
 
-Everyone, this week: register for EchoNet-Dynamic individually (its terms require it) and
-read `docs/FEASIBILITY.md`.
+Everyone, this week: register for EchoNet-Dynamic individually (its terms require it), read
+`docs/FEASIBILITY.md`, and use Python 3.11 for `.venv` (CI uses 3.11). Each task is a GitHub
+issue in the "Milestone 3" milestone with full context; start from the issue.
+
+Dependencies: Talha's 18 Dec evaluation uses Arslan's 4 Dec CAMUS loader. Umair's 18 Dec
+pipeline needs Arslan's preprocessing and Talha's contours, phases and measurement (all 11 Dec)
+and Abdul Hadi's `fit_surface`. Umair's 31 Dec build needs Arslan's ONNX model (18 Dec).
 
 | Due | Member | Task | Done when |
 | --- | --- | --- | --- |
-| Fri 4 Dec | Arslan Kamran | Confirm GPU access (O-11); download CAMUS `database_split`; `training/data_prep/camus.py` with the official split (D-13); settle O-01 | A test reads five CAMUS patients (both views, ED/ES, masks with labels 0-3, spacing from the NIfTI header) and checks no patient is in two subsets |
+| Fri 4 Dec | Arslan Kamran | Confirm GPU access (O-11); download CAMUS `database_split`; `training/data_prep/camus.py` with the official split (D-13); `preprocess.Transform.to_image` (Talha needs it); settle O-01 | Unit tests on synthetic NIfTI files pass in CI; a local check script reads five real patients (both views, ED/ES, labels 0-3, spacing from the header) and the split has no patient in two subsets |
 | Fri 4 Dec | Talha Khan | `cardiac.simpson`: `find_landmarks`, `disc_diameters`, `simpson_single_plane_ml`, `simpson_biplane_ml`; email for the HMC-QU videos (O-12) | The two xfail tests pass with their markers removed; one new test on a tilted ellipse |
 | Fri 4 Dec | Muhammad Umair Ashraf | `io.load_dicom_loop`, `io.read_us_calibration`, `io.load_video_loop` | Tests on synthetic DICOMs built with pydicom (with and without an ultrasound region) and a generated `.avi`; video gives `calib=None` |
-| Fri 4 Dec | Abdul Hadi Arshad | Email the Unberath authors for terms (O-06); download the model, find the LV cavity mesh; `geometry.load_template` | Email sent (CC the team); mean shape loads and radii are returned at 20 heights |
-| Fri 11 Dec | Arslan Kamran | `preprocess.sector_mask`, `preprocess.prepare`, `Transform.to_image`; first compact U-Net run on CAMUS | Round-trip test: a point mapped to network space and back moves less than 0.5 px; run logged under `runs/` |
+| Fri 4 Dec | Abdul Hadi Arshad | Email the Unberath authors for terms (O-06); download the model, extract the mean LV cavity mesh; `geometry.load_template` | Email sent (CC the team); a test on a synthetic mesh checks `TemplateModel` is in mm with base at z = 0 and apex on +z |
+| Fri 11 Dec | Arslan Kamran | `preprocess.sector_mask`, `preprocess.prepare`; first compact U-Net run on CAMUS (university GPU, or Kaggle/Colab/laptop for CAMUS only, never EchoNet) | Round-trip test: a point mapped to network space and back moves less than 0.5 px; run logged under `runs/` with validation Dice |
 | Fri 11 Dec | Talha Khan | `cardiac.contours.masks_to_traces`, `phases.cavity_area_curve`, `phases.detect_phases`; `measure_view`, `biplane`, `single_plane` | Tests on synthetic beating ellipses; uncalibrated input returns volumes `None` (rule 4) |
 | Fri 11 Dec | Muhammad Umair Ashraf | `MainWindow` opens a DICOM or video loop and plays it | Manual check recorded in the PR with a screenshot; core still has no Qt imports |
-| Fri 11 Dec | Abdul Hadi Arshad | `training/data_prep/echonet.py` (Arslan reviews); static PyVista render of the template inside the main window | A test reads five EchoNet videos with their ED/ES tracings; 3D widget lives in `ui/` only |
+| Fri 11 Dec | Abdul Hadi Arshad | `training/data_prep/echonet.py` (Arslan reviews); static PyVista render of the template inside the main window | Unit tests on a synthetic video and tracing CSV pass in CI; a local check reads five real videos; 3D widget lives in `ui/` only |
 | Fri 18 Dec | Arslan Kamran | Export the U-Net to ONNX (settle O-08); `seg.Segmenter` on CPU | `Segmenter.predict` returns (T, 256, 256) masks; CPU time per frame reported |
-| Fri 18 Dec | Talha Khan | `eval/measurement_gt.py`: LVEF from CAMUS ground-truth masks vs the `EF` in each `Info_*.cfg`, using the official notebook's rule (`docs/FEASIBILITY.md`) | MAE reported on all 500 patients; O-03 closed if it reproduces the reference |
-| Fri 18 Dec | Muhammad Umair Ashraf | `pipeline.analyse_loop` and `analyse_study` with `app.AnalysisWorker` (pair with Arslan and Talha) | One loop runs end to end on a background thread and shows single-plane LVEF |
+| Fri 18 Dec | Talha Khan | `eval/measurement_gt.py`: LVEF from CAMUS ground-truth masks vs the `EF` in each `Info_*.cfg`, using the official notebook's rule (`docs/FEASIBILITY.md`); first version of `qc.flag_frames` | MAE reported on all 500 patients; O-03 closed if it reproduces the reference; `flag_frames` flags an area spike in a synthetic test |
+| Fri 18 Dec | Muhammad Umair Ashraf | `pipeline.analyse_loop` and `analyse_study` with `app.AnalysisWorker` (pair with Arslan and Talha); use a fake segmenter returning ellipse masks until the ONNX model lands | One loop runs end to end on a background thread and shows single-plane LVEF |
 | Fri 18 Dec | Abdul Hadi Arshad | `geometry.fit_surface` on synthetic traces | Fitting traces sampled from a known surface recovers it within a stated tolerance |
 | Thu 31 Dec | Whole team | Milestone 3 demo: load, trace, single-plane LVEF, static 3D; first PyInstaller build on a clean Windows machine (Umair) | Demo recorded for Dr. Minhas; build launches with no network access |
 
