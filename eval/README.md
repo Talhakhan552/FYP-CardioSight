@@ -13,6 +13,6 @@ HMC-QU is never read here. Its one external test lives in `training/eval_externa
 | --- | --- |
 | `metrics.py` | Dice, mean distance, Hausdorff, MAE, bias, limits of agreement, ICC |
 | `measurement_gt.py` | Measurement module on CAMUS ground-truth masks: LVEF vs the CAMUS reference |
-| `camus_lvef.py` | End-to-end LVEF on CAMUS test folds, including category agreement |
+| `camus_lvef.py` | End-to-end LVEF on the CAMUS test split, including category agreement |
 | `phases.py` | ED/ES frame error on EchoNet-Dynamic |
 | `benchmark.py` | Full analysis time, recompute after an edit, memory |
