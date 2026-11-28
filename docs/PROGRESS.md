@@ -11,6 +11,8 @@ not pushed does not count. A missed deadline is logged below with its reason.
 Everyone, this week: register for EchoNet-Dynamic individually (its terms require it), read
 `docs/FEASIBILITY.md`, and use Python 3.11 for `.venv` (CI uses 3.11). Each task is a GitHub
 issue in the "Milestone 3" milestone with full context; start from the issue.
+Issues: Arslan #1, #5, #9 · Talha #2, #6, #10 · Umair #3, #7, #11 · Abdul Hadi #4, #8, #12 ·
+team demo and first build #13.
 
 Dependencies: Talha's 18 Dec evaluation uses Arslan's 4 Dec CAMUS loader. Umair's 18 Dec
 pipeline needs Arslan's preprocessing and Talha's contours, phases and measurement (all 11 Dec)
