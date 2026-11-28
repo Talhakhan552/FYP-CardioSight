@@ -1,0 +1,18 @@
+# Mirrors the ownership table in CLAUDE.md. The last matching line wins.
+*                         @ArslanKamran @Talhakhan552 @Umair570 @Abdulhadi489
+
+/cardiosight/io/          @Umair570
+/cardiosight/report/      @Umair570
+/cardiosight/app/         @Umair570
+/cardiosight/ui/          @Umair570 @Abdulhadi489
+/packaging/               @Umair570
+
+/cardiosight/preprocess/  @ArslanKamran
+/cardiosight/seg/         @ArslanKamran
+/training/                @ArslanKamran
+
+/cardiosight/cardiac/     @Talhakhan552
+/cardiosight/qc/          @Talhakhan552
+/eval/                    @Talhakhan552
+
+/cardiosight/geometry/    @Abdulhadi489
