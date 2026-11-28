@@ -4,14 +4,37 @@ Updated with `/progress-log` in Claude Code. Used to prepare advisor meetings.
 
 ## Next tasks
 
-| Member | Task | Done when |
-| --- | --- | --- |
-| Muhammad Umair Ashraf | `io.load_dicom_loop` with ultrasound region calibration; open a loop in the main window | A DICOM loop opens, its frames display, and mm per pixel is printed |
-| Arslan Kamran | CAMUS (published folds) and EchoNet-Dynamic loaders in `training/data_prep/` | A test reads five patients and checks frame shapes and spacing |
-| Talha Khan | `cardiac.simpson`: landmarks, disc diameters, biplane volume | The two xfail tests in `tests/cardiac/test_simpson.py` pass and their markers are removed |
-| Abdul Hadi Arshad | `geometry.load_template`: extract the Unberath LV surface; static PyVista render | The mean shape renders and radii are returned at 20 heights |
+Goal: close Milestone 3 (thin end-to-end spike) by 31 December 2026. "Done" means merged into
+`main` through a pull request with green CI and one teammate's review. Work on a laptop that is
+not pushed does not count. A missed deadline is logged below with its reason.
+
+| Due | Member | Task | Done when |
+| --- | --- | --- | --- |
+| Fri 4 Dec | Arslan Kamran | `training/data_prep/camus.py` and `echonet.py`; settle O-01 (input size) | A test reads five CAMUS patients (both views, ED/ES, masks, spacing from the NIfTI header) and five EchoNet videos with their tracings |
+| Fri 4 Dec | Talha Khan | `cardiac.simpson`: `find_landmarks`, `disc_diameters`, `simpson_single_plane_ml`, `simpson_biplane_ml` | The two xfail tests pass with their markers removed; one new test on a tilted ellipse |
+| Fri 4 Dec | Muhammad Umair Ashraf | `io.load_dicom_loop`, `io.read_us_calibration`, `io.load_video_loop` | Tests on synthetic DICOMs built with pydicom (with and without an ultrasound region) and a generated `.avi`; video gives `calib=None` |
+| Fri 4 Dec | Abdul Hadi Arshad | Obtain the Unberath shape model and its terms (O-06); `geometry.load_template` | O-06 answered in `docs/DECISIONS.md`; mean shape loads and radii are returned at 20 heights |
+| Fri 11 Dec | Arslan Kamran | `preprocess.sector_mask`, `preprocess.prepare`, `Transform.to_image`; first compact U-Net run on CAMUS | Round-trip test: a point mapped to network space and back moves less than 0.5 px; run logged under `runs/` |
+| Fri 11 Dec | Talha Khan | `cardiac.contours.masks_to_traces`, `phases.cavity_area_curve`, `phases.detect_phases`; `measure_view`, `biplane`, `single_plane` | Tests on synthetic beating ellipses; uncalibrated input returns volumes `None` (rule 4) |
+| Fri 11 Dec | Muhammad Umair Ashraf | `MainWindow` opens a DICOM or video loop and plays it | Manual check recorded in the PR with a screenshot; core still has no Qt imports |
+| Fri 11 Dec | Abdul Hadi Arshad | Static PyVista render of the template inside the main window | 3D widget lives in `ui/` only; `geometry/` stays Qt-free |
+| Fri 18 Dec | Arslan Kamran | Export the U-Net to ONNX (settle O-08); `seg.Segmenter` on CPU | `Segmenter.predict` returns (T, 256, 256) masks; CPU time per frame reported |
+| Fri 18 Dec | Talha Khan | `eval/measurement_gt.py`: LVEF from CAMUS ground-truth masks vs the `EF` in each `Info_*.cfg` | MAE reported on all 500 patients; O-03 settled from the result |
+| Fri 18 Dec | Muhammad Umair Ashraf | `pipeline.analyse_loop` and `analyse_study` with `app.AnalysisWorker` (pair with Arslan and Talha) | One loop runs end to end on a background thread and shows single-plane LVEF |
+| Fri 18 Dec | Abdul Hadi Arshad | `geometry.fit_surface` on synthetic traces | Fitting traces sampled from a known surface recovers it within a stated tolerance |
+| Thu 31 Dec | Whole team | Milestone 3 demo: load, trace, single-plane LVEF, static 3D; first PyInstaller build on a clean Windows machine (Umair) | Demo recorded for Dr. Minhas; build launches with no network access |
 
 ## Log
+
+### 2026-11-28
+
+- Done: nothing merged since 12 October. All first tasks are still open and every pipeline stub
+  still raises `NotImplementedError`. Milestone 1 ended in October without its data loaders or
+  calibration, and Milestone 3 (due December) has not started.
+- Data: CAMUS (500 patients, NIfTI release with half-sequence masks) and EchoNet-Dynamic
+  (10,030 videos) are on Arslan's machine. The CAMUS download contains no split or fold files.
+- Plan: tasks above, reassigned with weekly deadlines through 31 December.
+- Needs a decision: O-01 to O-10 still open; the repository is still public.
 
 ### 2026-10-12
 
