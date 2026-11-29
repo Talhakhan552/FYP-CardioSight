@@ -36,6 +36,18 @@ pipeline needs Arslan's preprocessing and Talha's contours, phases and measureme
 
 ## Log
 
+### 2026-11-29
+
+- Done: Milestone 3 milestone and issues #1 to #13 created on GitHub with full context. Plan pull
+  request #14 opened; Talha reviewed it. Accepted: `analyse_study` no longer waits for
+  `fit_surface`, EchoNet registration moved to 1 Dec, shape-model paths named, current status
+  updated. Not accepted, with the source: CAMUS gives every view 20 diameters and shares only the
+  disc height (L_max / 20), so D-05 needs no exception. Waiting for re-review.
+- Process: merge rule and review-reading rule added to `CLAUDE.md`; AI attribution turned off in
+  `.claude/settings.json`.
+- Needs action: merge #14; Talha to enable branch protection on `main` and make the repository
+  private; Arslan to confirm GPU access (O-11). First deadlines: Friday 4 December.
+
 ### 2026-11-28
 
 - Done: nothing merged since 12 October. All first tasks are still open and every pipeline stub
