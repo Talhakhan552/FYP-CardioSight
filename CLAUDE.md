@@ -82,9 +82,30 @@ Ask before changing a package you were not asked to work on; mention which owner
 - If a decision is not in `docs/DECISIONS.md`, ask instead of assuming, then record the answer there.
 - After meaningful progress, run `/progress-log` so `docs/PROGRESS.md` is ready for advisor meetings.
 
+## Issues, pull requests and reviews
+
+- Every task is a GitHub issue. Start by reading it in full: `gh issue view N --comments`. Work on
+  a branch named `<name>/N-short-title` cut from the latest `main`; one issue per branch.
+- Start a fresh Claude Code chat for each issue or milestone. The issue, `docs/PROGRESS.md` and
+  `docs/DECISIONS.md` carry the context; do not rely on an earlier chat.
+- Merge rule: CI green plus one approval from a teammate other than the author (CODEOWNERS
+  requests the reviewer); the author squash-merges and deletes the branch. Nobody pushes to `main`.
+- Before reporting the state of a pull request, read every review and comment, not only the
+  review status. A review left as a comment can still request changes:
+  `gh pr view N --comments`, `gh api repos/{owner}/{repo}/pulls/N/reviews` and
+  `gh api repos/{owner}/{repo}/pulls/N/comments` (inline comments).
+- Check each review point against the code or the primary source before accepting or rejecting
+  it. Reply point by point: what was fixed (with the commit), what was not and why, with a link.
+- No AI attribution: no `Co-Authored-By` trailer in commits and no "Generated with" line in pull
+  requests or issues. When squash-merging, delete any such line from the message.
+- Be honest and strict: say what was not checked, never report unverified work as done, and flag
+  a missed deadline instead of hiding it.
+
 ## Current status
 
 - Milestone 1 (September to October 2026): repository scaffold, data model and stubs are in place.
+- Milestone 3 (December 2026): thin end-to-end spike, due 31 December. Tasks are GitHub issues
+  #1 to #13 in the "Milestone 3: end-to-end spike" milestone; plan and deadlines in `docs/PROGRESS.md`.
 - The design diagrams are draft v0.1, awaiting the advisor's feedback; check the Open list in
   `docs/DECISIONS.md` before relying on any of its items.
 - Each member's first task is listed at the top of `docs/PROGRESS.md`.

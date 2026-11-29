@@ -1,0 +1,19 @@
+# Mirrors the ownership table in CLAUDE.md, plus a review partner so a reviewer other than the
+# author is always requested (Arslan with Talha, Umair with Abdul Hadi). The last match wins.
+*                         @ArslanKamran @Talhakhan552 @Umair570 @Abdulhadi489
+
+/cardiosight/io/          @Umair570 @Abdulhadi489
+/cardiosight/report/      @Umair570 @Abdulhadi489
+/cardiosight/app/         @Umair570 @Abdulhadi489
+/cardiosight/ui/          @Umair570 @Abdulhadi489
+/packaging/               @Umair570 @Abdulhadi489
+
+/cardiosight/preprocess/  @ArslanKamran @Talhakhan552
+/cardiosight/seg/         @ArslanKamran @Talhakhan552
+/training/                @ArslanKamran @Talhakhan552
+
+/cardiosight/cardiac/     @Talhakhan552 @ArslanKamran
+/cardiosight/qc/          @Talhakhan552 @ArslanKamran
+/eval/                    @Talhakhan552 @ArslanKamran
+
+/cardiosight/geometry/    @Abdulhadi489 @Umair570

@@ -37,7 +37,7 @@ An offline, CPU-only desktop application:
 | Dataset | Role | Key facts |
 | --- | --- | --- |
 | EchoNet-Dynamic | Pre-training only | 10,030 A4C videos at 112 x 112; tracings at ED and ES; research-use-only licence |
-| CAMUS | Fine-tuning and biplane evaluation | 500 patients, A4C and A2C, GE Vivid E95, single centre; reference LVEF; published 10 folds |
+| CAMUS | Fine-tuning and biplane evaluation | 500 patients, A4C and A2C, GE Vivid E95, single centre; reference LVEF; official 400/50/50 patient split (`database_split`) |
 | HMC-QU | Held-out external test, used once | 109 A4C recordings with whole-LV-wall masks, one cycle, 224 x 224, Philips and GE; no A2C masks, no EF labels |
 
 HMC-QU can test A4C boundary accuracy and phase detection on an unseen institution and
@@ -58,8 +58,8 @@ Targets marked proposed are awaiting the advisor's confirmation (open decision O
 | Component | Data | Metrics | Target |
 | --- | --- | --- | --- |
 | Measurement module | CAMUS ground-truth masks | LVEF vs CAMUS reference | MAE <= 2 EF points (proposed) |
-| Segmentation, internal | CAMUS folds, by image quality | Dice, mean distance, Hausdorff at ED/ES | Within CAMUS inter-observer variability (good and medium quality) |
-| LVEF end to end | CAMUS test folds | MAE, bias, 95% limits of agreement, ICC, category agreement (<= 40, 41 to 49, >= 50) | Within CAMUS inter-observer LVEF variability |
+| Segmentation, internal | CAMUS test split, by image quality | Dice, mean distance, Hausdorff at ED/ES | Within CAMUS inter-observer variability (good and medium quality) |
+| LVEF end to end | CAMUS test split (50 patients) | MAE, bias, 95% limits of agreement, ICC, category agreement (<= 40, 41 to 49, >= 50) | Within CAMUS inter-observer LVEF variability |
 | Quantisation | CAMUS | INT8 minus FP32 change in Dice and LVEF | Mean absolute LVEF change <= 1 point (proposed) |
 | Segmentation, external | HMC-QU A4C | Dice, Hausdorff | Reported with 95% CI, no target |
 | Phase detection | EchoNet-Dynamic, HMC-QU | Frame error vs reference ED/ES | Median <= 2 frames (proposed) |

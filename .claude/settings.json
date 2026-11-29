@@ -18,5 +18,10 @@
       "Read(./runs/**)",
       "Read(./.env)"
     ]
-  }
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "includeCoAuthoredBy": false
 }
