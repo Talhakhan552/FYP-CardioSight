@@ -21,10 +21,13 @@ the method.
 1. **CAMUS has no published 10 folds.** The site offers one official split, `database_split`
    (400 / 50 / 50 patients, close to the paper's split with a few corrections). It is a separate
    download from the NIfTI zip. Recorded as D-13.
-2. **The CAMUS reference EF rule is known.** The official notebook resamples masks to
-   isotropic spacing, takes the base as the longest near-straight contour stretch, the apex as the
-   farthest point, and uses the longest of the four (A4C/A2C x ED/ES) lengths / 20 as the disc
-   step. Volumes are rounded to mL and EF to whole percent. Evidence for O-03.
+2. **The CAMUS reference EF rule is known.** The official code
+   (`vital/metrics/evaluate/clinical/heart_us.py`, `compute_left_ventricle_volumes`) resamples
+   masks to isotropic spacing, takes the base as the longest near-straight contour stretch and the
+   apex as the farthest point. Each view always gets 20 diameters, sampled at equal fractions of
+   its own long axis. Only the disc height is shared: the longest of the four (A4C/A2C x ED/ES)
+   lengths / 20. Volume = sum(a_i x b_i) x height x pi / 4, rounded to whole mL. The `EF` in
+   `Info_*.cfg` is a whole percent. Evidence for O-03; no exception to D-05 (20 discs) is needed.
 3. **Mask labels:** 0 background, 1 LV cavity, 2 myocardium, 3 left atrium. Nominal spacing is
    0.3 x 0.15 mm (anisotropic); read it from each NIfTI header, do not hard-code it.
 4. **Shape model (O-06).** Unberath et al. (ISBI 2015) is still downloadable (78 MB), has an
@@ -64,6 +67,7 @@ A 2M-parameter U-Net matches nnU-Net on CAMUS (LV Dice 0.93) at about 16x fewer 
 
 - CAMUS collection and split: https://humanheart-project.creatis.insa-lyon.fr/database/#collection/6373703d73e9f0047faa1bc8
 - CAMUS challenge page (spacing): https://www.creatis.insa-lyon.fr/Challenge/camus/databases.html
+- CAMUS reference volume code: https://github.com/vitalab/vital/blob/dev/vital/metrics/evaluate/clinical/heart_us.py
 - Leclerc et al. 2019: https://arxiv.org/abs/1908.06948
 - Lightweight U-Net on CAMUS: https://arxiv.org/abs/2509.03631
 - UNeXt: https://arxiv.org/abs/2203.04967

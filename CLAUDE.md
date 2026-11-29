@@ -85,6 +85,8 @@ Ask before changing a package you were not asked to work on; mention which owner
 ## Current status
 
 - Milestone 1 (September to October 2026): repository scaffold, data model and stubs are in place.
+- Milestone 3 (December 2026): thin end-to-end spike, due 31 December. Tasks are GitHub issues
+  #1 to #13 in the "Milestone 3: end-to-end spike" milestone; plan and deadlines in `docs/PROGRESS.md`.
 - The design diagrams are draft v0.1, awaiting the advisor's feedback; check the Open list in
   `docs/DECISIONS.md` before relying on any of its items.
 - Each member's first task is listed at the top of `docs/PROGRESS.md`.
